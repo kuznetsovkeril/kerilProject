@@ -24,14 +24,17 @@ class ViewController: UIViewController {
         
         setupLabel(users)
         setupStackView()
-        view.addSubview(stackView)
+        view.addSubviews([stackView])
         setupLayout()
     }
+}
 
+// MARK: - Setup View
+extension ViewController {
     private func setupLabel(_ users: [User]) {
         let fullName = helper.getRandomPerson(users)
         fullNameLabel.text = fullName
-        fullNameLabel.font = .systemFont(ofSize: 20, weight: .bold)
+        fullNameLabel.font = .systemFont(ofSize: Constant.font20, weight: .bold)
         fullNameLabel.textColor = .black
         fullNameLabel.textAlignment = .center
     }
@@ -42,11 +45,12 @@ class ViewController: UIViewController {
         stackView.alignment = .center
         stackView.spacing = 0
         
-        stackView.addArrangedSubview(fullNameLabel)
-        stackView.addArrangedSubview(randomButton)
-        stackView.addArrangedSubview(randomButtonTwo)
+        stackView.addArrangedSubviews([fullNameLabel, randomButton, randomButtonTwo])
     }
-    
+}
+
+// MARK: - Setup Layout
+extension ViewController {
     private func setupLayout() {
         stackView.translatesAutoresizingMaskIntoConstraints = false
         
@@ -61,5 +65,12 @@ class ViewController: UIViewController {
             randomButtonTwo.widthAnchor.constraint(equalToConstant: 130),
             randomButtonTwo.heightAnchor.constraint(equalToConstant: 40)
         ])
+    }
+}
+
+// MARK: - Nested Types
+extension ViewController {
+    enum Constant {
+        static let font20: CGFloat = 20
     }
 }

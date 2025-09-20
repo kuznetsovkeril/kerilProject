@@ -21,7 +21,11 @@ class RandomButton: UIButton {
         let shadowPath = UIBezierPath(rect: bounds)
         layer.shadowPath = shadowPath.cgPath
     }
-    
+
+}
+
+// MARK: Setup View
+extension RandomButton {
     private func setupView(_ title: String, _ color: UIColor, _ hasShadow: Bool) {
         setTitle(title, for: .normal)
         backgroundColor = color
